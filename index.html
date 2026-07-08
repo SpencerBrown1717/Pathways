@@ -1,0 +1,1592 @@
+<!doctype html>
+<!--
+  ============================================================================
+  PATHWAYS · index.html · single file · GitHub Pages ready · preview build v0.2
+  A product of Asteryx Solutions · careers.asteryxsolutions.com
+  ============================================================================
+
+  WEDGE ICP (read this first)
+  ---------------------------------------------------------------------------
+  Primary wedge: the service member inside their final 12 months. They have a
+  hard date, two problems at once (find a job, move the family), and a set of
+  time-boxed benefits (TAP at 365 days, BDD claim 180-90 days, SkillBridge in
+  the last 180). The "I'm getting out" lane plus the T-minus checklist serves
+  them first and best. Three adjacent lanes ride the same rails and grow the
+  network effect: contractors between contracts, military spouses, and
+  families moving with kids. Every lane gets: 3 next moves, a curated six of
+  the 36-program directory, and a default job-board filter.
+
+  DEPLOY
+  ---------------------------------------------------------------------------
+  1. Push this file as index.html (repo root or /docs).
+  2. GitHub repo > Settings > Pages > Deploy from branch.
+  3. Optional custom domain: add CNAME file "pathways.asteryxsolutions.com".
+  No build step. No external images. Fonts load from Google Fonts with a
+  system-stack fallback, so the page works offline too.
+
+  BACKEND ATTACH · one switch
+  ---------------------------------------------------------------------------
+  Set  PATHWAYS.config.apiBase = "https://api.example.com"  and every list on
+  the page hydrates from the endpoints below. Embedded seed data remains the
+  automatic fallback if a request fails. Search "@attach" for exact points.
+
+    [A1] POST {apiBase}/api/join       · join form payload {name,email,lane,to}
+    [A2] GET  {apiBase}/api/programs   · array, shape of seed.PROGRAMS
+    [A3] GET  {apiBase}/api/jobs       · array, shape of seed.JOBS
+    [A4] GET  {apiBase}/api/cities     · array, shape of seed.CITIES
+    [A5] GET  {apiBase}/api/stories    · array, shape of seed.STORIES
+    [A6] GET  {apiBase}/api/stats      · {members,cities,tips,leads}
+    [A7] Lane persistence · store the picked lane on /api/me at sign-in
+         (Asteryx SSO). Front end keeps lane in memory only, by design.
+  ============================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathways · Nobody moves alone · by Asteryx Solutions</title>
+<meta name="description" content="The free member network for service members getting out, contractors between contracts, and military families on the move. Every benefit in plain English, jobs shared by people who vouch, and city intel from families already there.">
+<meta name="theme-color" content="#0D3C34">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pathways · Nobody moves alone">
+<meta property="og:description" content="The free member network for getting out, changing contracts, and moving the family. Benefits in plain English. Jobs from people who vouch. City intel from families already there.">
+<meta property="og:url" content="https://pathways.asteryxsolutions.com">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0C0B'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23C9A551' font-family='Georgia,serif'%3E*%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Pathways",
+  "url": "https://pathways.asteryxsolutions.com",
+  "description": "The free member network for veterans, transitioning service members, contractors, and military families. Benefits in plain English, vouched job leads, and city-by-city moving intel.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Asteryx Solutions",
+    "url": "https://careers.asteryxsolutions.com",
+    "slogan": "You're the Detail that Changes Everything"
+  }
+}
+</script>
+<style>
+/* ==========================================================================
+   TOKENS · parent brand: Asteryx dark + gold, pine as supporting depth
+   ========================================================================== */
+:root{
+  --ink:        #0A0C0B;   /* page */
+  --ink-2:      #10140F;   /* alt band */
+  --panel:      #131816;   /* cards */
+  --panel-2:    #171D1A;
+  --pine:       #0D3C34;   /* Asteryx theme color, supporting surfaces */
+  --pine-deep:  #0A2B26;
+  --bone:       #F2EEE3;   /* primary text */
+  --mist:       #A9B4AC;   /* muted text */
+  --gold:       #C9A551;   /* primary accent + CTAs */
+  --gold-hi:    #E4C87C;
+  --sage:       #9DBFAE;   /* live / verified marks */
+  --line:       rgba(242,238,227,.13);
+  --line-soft:  rgba(242,238,227,.07);
+
+  --ff-display: "Besley", Georgia, "Times New Roman", serif;
+  --ff-body:    "Public Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ff-mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --w: 1160px;
+  --r: 12px;
+  --r-lg: 18px;
+  --shadow: 0 18px 50px rgba(0,0,0,.45);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  font-family:var(--ff-body);
+  background:var(--ink);
+  color:var(--bone);
+  line-height:1.6;
+  font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--gold);color:var(--ink)}
+a{color:var(--gold-hi);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--bone)}
+img,svg{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:var(--ink);padding:10px 16px;font-weight:700;z-index:100;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+
+/* type helpers */
+.eyebrow{
+  font-family:var(--ff-mono);font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"*";font-family:var(--ff-display);font-size:20px;line-height:0;transform:translateY(2px)}
+h1,h2,h3{font-family:var(--ff-display);font-weight:600;line-height:1.12;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.2vw,44px);margin:14px 0 14px}
+h3{font-size:21px;margin-bottom:8px}
+.lede{color:var(--mist);font-size:18px;max-width:62ch}
+.mono{font-family:var(--ff-mono)}
+sup{font-family:var(--ff-display);color:var(--gold);font-size:.62em;margin-left:2px}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--ff-body);font-weight:700;font-size:15.5px;
+  padding:14px 26px;border-radius:10px;border:1px solid transparent;
+  cursor:pointer;text-decoration:none;transition:transform .12s ease,background .15s ease,border-color .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:var(--gold);color:#141109}
+.btn-gold:hover{background:var(--gold-hi);color:#141109}
+.btn-ghost{background:transparent;color:var(--bone);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-hi)}
+.btn-sm{padding:9px 16px;font-size:14px;border-radius:9px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+
+section{padding:88px 0}
+section,details.prog,#start{scroll-margin-top:92px}
+.job,.city,.story,.step{transition:transform .18s ease,border-color .15s ease}
+.job:hover,.city:hover,.story:hover{transform:translateY(-3px)}
+.band{background:var(--ink-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,12,11,.86);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav{display:flex;align-items:center;gap:26px;height:70px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--bone)}
+.logo .mark{font-family:var(--ff-display);font-size:26px;font-weight:700;letter-spacing:-.01em}
+.logo .mark em{font-style:normal;color:var(--gold)}
+.logo .by{font-family:var(--ff-mono);font-size:10px;letter-spacing:.14em;color:var(--mist);text-transform:uppercase}
+.nav-links{display:flex;gap:22px;margin-left:auto;align-items:center}
+.nav-links a{font-size:14.5px;font-weight:600;color:var(--mist);text-decoration:none}
+.nav-links a:hover{color:var(--bone)}
+#laneChipHeader{
+  display:none;font-family:var(--ff-mono);font-size:11px;letter-spacing:.08em;
+  color:var(--gold);border:1px solid var(--line);border-radius:99px;padding:5px 12px;
+  background:var(--panel);cursor:pointer;
+}
+#laneChipHeader.show{display:inline-block}
+.nav .btn{margin-left:6px}
+.navtoggle{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--bone);border-radius:9px;padding:8px 12px;font-size:14px;cursor:pointer}
+@media (max-width:940px){
+  .nav{gap:14px}
+  .nav-links{
+    display:none;position:absolute;top:70px;left:0;right:0;
+    background:var(--ink);border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;padding:18px 24px;gap:16px;
+  }
+  .nav-links.open{display:flex}
+  .navtoggle{display:block;margin-left:auto}
+  .nav .btn{margin-left:0}
+}
+@media (max-width:640px){
+  .logo .by{display:none}
+  #laneChipHeader{display:none!important}
+}
+@media (max-width:400px){
+  .logo .mark{font-size:22px}
+  .nav .btn-sm{padding:8px 12px;font-size:13px}
+  .navtoggle{padding:8px 10px}
+}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.hero{
+  position:relative;overflow:hidden;padding:84px 0 72px;
+  background:
+    radial-gradient(900px 480px at 88% 92%, rgba(201,165,81,.16), transparent 62%),
+    radial-gradient(700px 420px at 6% -10%, rgba(13,60,52,.55), transparent 60%),
+    var(--ink);
+}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:start}
+.hero h1{font-size:clamp(44px,6.2vw,76px);font-weight:700;margin:16px 0 18px}
+.hero h1 sup{font-size:.5em}
+.hero .lede{font-size:19px;margin-bottom:30px}
+.hero .lede strong{color:var(--bone);font-weight:600}
+
+/* lane picker */
+.lane-wrap{margin-top:6px}
+.lane-label{font-family:var(--ff-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lane{
+  text-align:left;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r);padding:15px 17px;cursor:pointer;color:var(--bone);
+  transition:border-color .15s ease,background .15s ease;
+}
+.lane:hover{border-color:var(--gold)}
+.lane[aria-pressed="true"]{border-color:var(--gold);background:var(--panel-2);box-shadow:inset 0 0 0 1px var(--gold)}
+.lane b{display:block;font-size:16px;font-weight:700}
+.lane span{display:block;font-size:13px;color:var(--mist);margin-top:3px}
+.lane .tick{float:right;color:var(--gold);font-family:var(--ff-display);font-size:20px;line-height:1;visibility:hidden}
+.lane[aria-pressed="true"] .tick{visibility:visible}
+
+/* next moves panel */
+.moves{
+  display:none;margin-top:16px;background:var(--pine-deep);
+  border:1px solid rgba(201,165,81,.35);border-radius:var(--r-lg);
+  padding:22px 24px;box-shadow:var(--shadow);
+}
+.moves.show{display:block}
+.moves h3{font-size:19px;display:flex;align-items:center;gap:10px}
+.moves h3::before{content:"*";color:var(--gold);font-size:24px;line-height:0;transform:translateY(3px)}
+.tminus{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tminus .tlabel{width:100%;font-family:var(--ff-mono);font-size:11px;letter-spacing:.14em;color:var(--sage);text-transform:uppercase}
+.tminus button{
+  font-family:var(--ff-mono);font-size:12.5px;padding:7px 12px;border-radius:99px;
+  border:1px solid var(--line);background:transparent;color:var(--mist);cursor:pointer;
+}
+.tminus button[aria-checked="true"]{background:var(--gold);color:#141109;border-color:var(--gold);font-weight:700}
+.moves ol{list-style:none;counter-reset:mv;margin:14px 0 4px}
+.moves ol li{
+  counter-increment:mv;position:relative;padding:10px 0 10px 44px;
+  border-top:1px dashed rgba(242,238,227,.16);font-size:15.5px;
+}
+.moves ol li:first-child{border-top:0}
+.moves ol li::before{
+  content:counter(mv,decimal-leading-zero);position:absolute;left:0;top:12px;
+  font-family:var(--ff-mono);font-size:12px;color:var(--gold);
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chips .clabel{width:100%;font-family:var(--ff-mono);font-size:11px;letter-spacing:.14em;color:var(--sage);text-transform:uppercase;margin-bottom:2px}
+.chip{
+  font-size:13px;font-weight:600;padding:7px 13px;border-radius:99px;
+  border:1px solid var(--line);background:var(--panel);color:var(--bone);cursor:pointer;
+}
+.chip:hover{border-color:var(--gold);color:var(--gold-hi)}
+.moves .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+
+/* route panel (right) */
+.route-panel{position:relative}
+.route-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:22px;box-shadow:var(--shadow);
+}
+.route-card .cap{font-family:var(--ff-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);display:flex;justify-content:space-between;margin-bottom:12px}
+.route-card .cap .live{color:var(--gold)}
+.route-card .cap .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sage);margin-right:7px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;margin-top:18px}
+.stat{background:var(--panel-2);padding:16px 16px 13px}
+.stat b{display:block;font-family:var(--ff-mono);font-weight:500;font-size:26px;color:var(--gold);letter-spacing:-.01em}
+.stat span{font-family:var(--ff-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+@media (max-width:940px){
+  .hero-grid{grid-template-columns:1fr}
+  .route-panel{order:2}
+}
+@media (max-width:560px){
+  .lanes{grid-template-columns:1fr}
+  section{padding:64px 0}
+}
+
+/* ==========================================================================
+   HOW IT WORKS
+   ========================================================================== */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 24px}
+.step .n{font-family:var(--ff-mono);font-size:12px;color:var(--gold);letter-spacing:.14em}
+.step h3{margin-top:10px}
+.step p{color:var(--mist);font-size:15px}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* ==========================================================================
+   BENEFITS DIRECTORY
+   ========================================================================== */
+.dir-head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.dir-tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 14px}
+@media (max-width:820px){.dir-tools{grid-template-columns:1fr}}
+.field{position:relative}
+.field input,.field select{
+  width:100%;background:var(--panel);border:1px solid var(--line);border-radius:11px;
+  color:var(--bone);font-family:var(--ff-body);font-size:16px;padding:14px 16px;
+  appearance:none;-webkit-appearance:none;
+}
+.field input::placeholder{color:var(--mist)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--gold)}
+.field .ico{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gold);font-family:var(--ff-mono);pointer-events:none;font-size:13px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.pill{
+  font-family:var(--ff-mono);font-size:12.5px;padding:8px 14px;border-radius:99px;
+  border:1px solid var(--line);background:transparent;color:var(--mist);cursor:pointer;
+}
+.pill:hover{color:var(--bone);border-color:var(--gold)}
+.pill[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#141109;font-weight:700}
+.dir-meta{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 18px}
+.count{font-family:var(--ff-mono);font-size:12px;letter-spacing:.12em;color:var(--sage);text-transform:uppercase}
+#openAllBtn{background:none;border:none;color:var(--gold-hi);font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:900px){.prog-grid{grid-template-columns:1fr}}
+details.prog{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;transition:border-color .15s ease;
+}
+details.prog:hover{border-color:rgba(201,165,81,.55)}
+details.prog[open]{border-color:var(--gold)}
+details.prog.flash{box-shadow:0 0 0 2px var(--gold)}
+details.prog summary{
+  list-style:none;cursor:pointer;padding:17px 18px;display:flex;gap:12px;align-items:baseline;
+}
+details.prog summary::-webkit-details-marker{display:none}
+details.prog summary .ast{color:var(--gold);font-family:var(--ff-display);font-size:19px;line-height:1;flex:none;transition:transform .18s ease}
+details.prog[open] summary .ast{transform:rotate(45deg)}
+details.prog summary .t{font-weight:700;font-size:16px;line-height:1.35}
+details.prog summary .who{margin-left:auto;flex:none;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-family:var(--ff-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);border:1px solid var(--line);border-radius:99px;padding:3px 8px}
+.prog-body{padding:0 18px 18px 49px;font-size:15px;color:var(--mist)}
+@media (max-width:640px){
+  details.prog summary{flex-wrap:wrap}
+  details.prog summary .who{flex-basis:100%;margin-left:31px;justify-content:flex-start}
+  .prog-body{padding-left:18px}
+}
+.prog-body p{margin-bottom:12px;color:#CDD4CC}
+.fine{
+  border-left:2px solid var(--gold);padding:10px 14px;background:rgba(201,165,81,.06);
+  border-radius:0 9px 9px 0;font-size:14px;margin-bottom:14px;
+}
+.fine b{display:block;font-family:var(--ff-mono);font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.prog-link{font-size:13.5px;font-family:var(--ff-mono)}
+.empty{display:none;padding:34px;border:1px dashed var(--line);border-radius:var(--r);color:var(--mist);text-align:center}
+
+/* ==========================================================================
+   JOBS
+   ========================================================================== */
+.job-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+@media (max-width:900px){.job-grid{grid-template-columns:1fr}}
+.job{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;display:flex;flex-direction:column;gap:12px}
+.job:hover{border-color:rgba(201,165,81,.55)}
+.job .top{display:flex;justify-content:space-between;gap:14px;align-items:start}
+.job .top>div:first-child{min-width:0}
+.job h3{font-size:19px}
+.job .org{color:var(--mist);font-size:14px;margin-top:2px}
+.job .badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.badge{font-family:var(--ff-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:rgba(157,191,174,.12);color:var(--sage);border-radius:99px;padding:4px 9px;white-space:nowrap}
+.job .facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--ff-mono);font-size:12.5px;color:var(--bone)}
+.job .facts span b{color:var(--gold);font-weight:500}
+.job .blurb{font-size:14.5px;color:#CDD4CC}
+.vouch{
+  margin-top:auto;display:flex;align-items:center;gap:11px;border-top:1px dashed var(--line);
+  padding-top:13px;font-size:13px;color:var(--mist);
+}
+.vouch .av{
+  flex:none;width:34px;height:34px;border-radius:50%;background:var(--pine);
+  color:var(--gold-hi);display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-mono);font-size:12px;border:1px solid rgba(201,165,81,.4);
+}
+.vouch b{color:var(--bone);font-weight:600}
+
+/* ==========================================================================
+   CITIES · pine band
+   ========================================================================== */
+.cities{background:linear-gradient(180deg,var(--pine-deep),#082019);border-top:1px solid rgba(201,165,81,.2);border-bottom:1px solid rgba(201,165,81,.2)}
+.city-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+@media (max-width:900px){.city-grid{grid-template-columns:1fr}}
+.city{background:rgba(10,12,11,.35);border:1px solid rgba(242,238,227,.16);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:14px}
+.city .base{font-family:var(--ff-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
+.city h3{font-size:22px}
+.city .nums{display:flex;flex-wrap:wrap;gap:10px 18px;font-family:var(--ff-mono);font-size:12px;color:var(--bone)}
+.city .nums b{color:var(--gold);font-weight:500}
+.city .chipset{display:flex;flex-wrap:wrap;gap:6px}
+.city .chipset span{font-size:12px;border:1px solid rgba(242,238,227,.2);border-radius:99px;padding:4px 10px;color:#D8DCD2}
+.city blockquote{border-left:2px solid var(--gold);padding-left:13px;font-size:14.5px;color:#E4E7DD;font-style:italic}
+.city .src{font-family:var(--ff-mono);font-size:10px;letter-spacing:.1em;color:var(--sage)}
+.city-note{margin-top:22px;color:var(--sage);font-size:14px}
+.city-note a{color:var(--gold-hi)}
+
+/* ==========================================================================
+   FAMILY
+   ========================================================================== */
+.fam-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+@media (max-width:860px){.fam-grid{grid-template-columns:1fr}}
+.fam{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px}
+.fam .k{font-family:var(--ff-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.fam h3{font-size:23px}
+.fam p{color:var(--mist);font-size:15px;margin:10px 0 14px}
+.fam ul{list-style:none}
+.fam li{padding:9px 0 9px 26px;position:relative;font-size:15px;border-top:1px dashed var(--line-soft)}
+.fam li:first-child{border-top:0}
+.fam li::before{content:"*";position:absolute;left:2px;top:8px;color:var(--gold);font-family:var(--ff-display);font-size:18px}
+
+/* ==========================================================================
+   STORIES
+   ========================================================================== */
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+@media (max-width:940px){.story-grid{grid-template-columns:1fr}}
+.story{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;display:flex;flex-direction:column;gap:14px}
+.story .q{font-family:var(--ff-display);font-size:18px;line-height:1.5;font-style:italic;color:var(--bone)}
+.story .q::before{content:"* ";color:var(--gold);font-style:normal}
+.story .who b{display:block;font-size:15px}
+.story .who span{font-family:var(--ff-mono);font-size:10.5px;letter-spacing:.1em;color:var(--sage)}
+.story .detail{font-size:14px;color:var(--mist)}
+.story .used{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.story .used span{font-family:var(--ff-mono);font-size:10.5px;color:var(--gold-hi);border:1px solid rgba(201,165,81,.4);border-radius:99px;padding:3px 9px}
+
+/* ==========================================================================
+   JOIN
+   ========================================================================== */
+.join-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media (max-width:900px){.join-grid{grid-template-columns:1fr}}
+.net-svg{width:100%;height:auto}
+form.join,.success{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:30px;box-shadow:var(--shadow);
+}
+form.join .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){form.join .row{grid-template-columns:1fr}}
+form.join label{display:block;font-family:var(--ff-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:14px 0 6px}
+form.join input,form.join select{
+  width:100%;background:var(--ink);border:1px solid var(--line);border-radius:10px;
+  color:var(--bone);font-size:16px;padding:13px 14px;font-family:var(--ff-body);
+}
+form.join input:focus,form.join select:focus{outline:none;border-color:var(--gold)}
+form.join .btn{width:100%;margin-top:22px}
+form.join .fineline{font-size:12.5px;color:var(--mist);margin-top:12px;text-align:center}
+.success{display:none;text-align:center}
+.success.show{display:block}
+.success .big{font-family:var(--ff-display);font-size:30px;color:var(--gold);margin-bottom:10px}
+.success p{color:var(--mist);font-size:15px}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+footer{border-top:1px solid var(--line-soft);padding:56px 0 42px;background:var(--ink-2)}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:44px}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr}}
+.fineprint h4{font-family:var(--ff-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.fineprint ol{list-style:none;font-size:13px;color:var(--mist)}
+.fineprint li{padding:7px 0;border-top:1px dashed var(--line-soft)}
+.fineprint li b{color:var(--gold);font-family:var(--ff-display);margin-right:8px}
+.foot-links{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.foot-links a{color:var(--mist)}
+.legal{margin-top:36px;padding-top:22px;border-top:1px solid var(--line-soft);font-family:var(--ff-mono);font-size:11px;color:var(--mist);letter-spacing:.04em;line-height:1.9}
+
+/* ==========================================================================
+   PRINT · checklists get printed at kitchen tables
+   ========================================================================== */
+@media print{
+  body{background:#fff;color:#111}
+  header.site,.hero,.cities,.story-grid,#join,footer .foot-links,.navtoggle{display:none!important}
+  .prog-grid{grid-template-columns:1fr}
+  details.prog{border:1px solid #999;break-inside:avoid}
+  .prog-body,.fine{color:#222}
+  a{color:#111}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ======================================================== HEADER -->
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Pathways home">
+      <span class="mark">Pathways<em>*</em></span>
+      <span class="by">by Asteryx Solutions</span>
+    </a>
+    <button id="laneChipHeader" type="button" title="Change your lane"></button>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#start">Start here</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#jobs">Jobs</a>
+      <a href="#cities">Cities</a>
+      <a href="#family">Family</a>
+      <a href="#stories">Stories</a>
+    </nav>
+    <a class="btn btn-gold btn-sm" href="#join">Join free</a>
+    <button class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+<!-- ======================================================== HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Built for the year you get out</p>
+      <h1>Nobody moves alone.<sup>*</sup></h1>
+      <p class="lede">
+        Getting out? Between contracts? Moving the family?
+        Pathways is the <strong>free member network</strong> for what comes next.
+        Every benefit in plain English. Jobs shared by people who vouch.
+        City intel from families already there.
+      </p>
+
+      <div class="lane-wrap" id="start">
+        <p class="lane-label">Start here * pick the one that sounds like you</p>
+        <div class="lanes" id="laneRow" role="group" aria-label="Choose your situation">
+          <button type="button" class="lane" data-lane="out" aria-pressed="false">
+            <span class="tick">*</span><b>I'm getting out</b>
+            <span>I have a separation or retirement date</span>
+          </button>
+          <button type="button" class="lane" data-lane="contract" aria-pressed="false">
+            <span class="tick">*</span><b>I'm between contracts</b>
+            <span>Contractor, cleared or not</span>
+          </button>
+          <button type="button" class="lane" data-lane="spouse" aria-pressed="false">
+            <span class="tick">*</span><b>I'm a military spouse</b>
+            <span>My career moves when we do</span>
+          </button>
+          <button type="button" class="lane" data-lane="family" aria-pressed="false">
+            <span class="tick">*</span><b>We're moving the family</b>
+            <span>PCS, new schools, new town</span>
+          </button>
+        </div>
+
+        <div class="moves" id="movesPanel" aria-live="polite">
+          <h3 id="movesTitle">Your next three moves</h3>
+          <div class="tminus" id="tminusRow" role="radiogroup" aria-label="How far out are you" hidden>
+            <span class="tlabel">How far out are you?</span>
+          </div>
+          <ol id="movesList"></ol>
+          <div class="chips" id="laneChips"></div>
+          <div class="cta-row">
+            <button type="button" class="btn btn-gold btn-sm" id="laneJobsBtn">See your job leads</button>
+            <a class="btn btn-ghost btn-sm" href="#benefits">Browse all <span id="progTotal">36</span> programs</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="route-panel rv">
+      <div class="route-card">
+        <div class="cap"><span>One member's move, mapped</span><span class="live">Live</span></div>
+        <!-- Route sketch: Ft. Bragg to Huntsville, asterisk waypoints -->
+        <svg viewBox="0 0 460 240" role="img" aria-label="A sketched moving route from Fort Bragg to Huntsville with waypoints" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+          </defs>
+          <ellipse cx="380" cy="205" rx="90" ry="26" fill="#C9A551" opacity=".12" filter="url(#soft)"/>
+          <path d="M418 52 C 340 34, 250 96, 210 118 S 96 168, 52 196"
+                fill="none" stroke="#C9A551" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#A9B4AC">
+            <text x="418" y="34" text-anchor="middle" font-size="22" fill="#C9A551" font-family="Georgia,serif">*</text>
+            <text x="418" y="78" text-anchor="middle">FT. BRAGG, NC</text>
+            <text x="210" y="102" text-anchor="middle" font-size="18" fill="#9DBFAE" font-family="Georgia,serif">*</text>
+            <text x="210" y="142" text-anchor="middle">ATLANTA · FUEL + A TIP</text>
+            <text x="52" y="182" text-anchor="middle" font-size="26" fill="#C9A551" font-family="Georgia,serif">*</text>
+            <text x="52" y="220" text-anchor="middle">HUNTSVILLE, AL</text>
+            <text x="245" y="196" text-anchor="middle" fill="#E4C87C" letter-spacing="2">561 MI · 2 DAYS · 1 DOG</text>
+          </g>
+        </svg>
+        <div class="stats" id="statsRow">
+          <div class="stat"><b data-count="12480">0</b><span>Members on the register</span></div>
+          <div class="stat"><b data-count="214">0</b><span>Cities covered</span></div>
+          <div class="stat"><b data-count="3912">0</b><span>Tips shared</span></div>
+          <div class="stat"><b data-count="1168">0</b><span>Job leads posted</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== HOW IT WORKS -->
+<section class="band" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How Pathways works</p>
+    <h2>Three steps. That's the whole system.</h2>
+    <div class="steps">
+      <article class="step rv in">
+        <span class="n">01</span>
+        <h3>Join free</h3>
+        <p>Tell us who you are and where you're headed. Two minutes. No resume required.</p>
+      </article>
+      <article class="step rv in">
+        <span class="n">02</span>
+        <h3>Get the map</h3>
+        <p>Your checklist, your benefits in plain English, and city intel from members who moved there last month.</p>
+      </article>
+      <article class="step rv in">
+        <span class="n">03</span>
+        <h3>Leave the trail better</h3>
+        <p>Landed? Share one tip or one job lead. That single habit is why this network works.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== BENEFITS -->
+<section id="benefits">
+  <div class="wrap">
+    <div class="dir-head">
+      <div>
+        <p class="eyebrow">The directory</p>
+        <h2>Every program. In plain English.<sup>&dagger;</sup></h2>
+        <p class="lede">Laws, benefits, and programs you earned, without the acronym fog. Search, filter, or jump straight to one. Every card ends with the official source, because you should never take a website's word for it. Even ours.</p>
+      </div>
+    </div>
+
+    <noscript>
+      <p style="border:1px dashed rgba(201,165,81,.6);border-radius:12px;padding:18px;color:#E4C87C;font-size:15px;margin-top:20px">
+        The live directory, job board, and city guides need JavaScript turned on.
+        Every program summary here links to its official .gov or .mil source, which works everywhere.
+      </p>
+    </noscript>
+    <div class="dir-tools">
+      <div class="field">
+        <label class="sr-only" for="progSearch" style="position:absolute;left:-9999px">Search programs</label>
+        <input id="progSearch" type="search" placeholder="Search: GI Bill, license, clearance, child care..." autocomplete="off">
+        <span class="ico">*</span>
+      </div>
+      <div class="field">
+        <label for="jumpSelect" style="position:absolute;left:-9999px">Jump to a program</label>
+        <select id="jumpSelect">
+          <option value="">Jump to a program... (all 36, A to Z by category)</option>
+        </select>
+        <span class="ico">&#9662;</span>
+      </div>
+    </div>
+
+    <div class="pills" id="progPills" role="group" aria-label="Filter by category"></div>
+    <div class="dir-meta">
+      <span class="count" id="progCount"></span>
+      <button type="button" id="openAllBtn">Open all</button>
+    </div>
+
+    <div class="prog-grid" id="progGrid"></div>
+    <div class="empty" id="progEmpty">
+      Nothing matches that yet. Try a shorter word, or ask the members. Someone will know.
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== JOBS -->
+<section class="band" id="jobs">
+  <div class="wrap">
+    <p class="eyebrow">The job board</p>
+    <h2>Jobs with a name attached.<sup>&Dagger;</sup></h2>
+    <p class="lede">Every lead is shared by a member who vouches for it, works there, or knows the owner. No keyword roulette.</p>
+    <div class="pills" id="jobPills" role="group" aria-label="Filter job leads" style="margin-top:26px"></div>
+    <div class="job-grid" id="jobGrid"></div>
+  </div>
+</section>
+
+<!-- ======================================================== CITIES -->
+<section class="cities" id="cities">
+  <div class="wrap">
+    <p class="eyebrow">PCS intel</p>
+    <h2>Ask the family who moved there last month.</h2>
+    <p class="lede" style="color:#C8D2C6">The plumber who shows up. The school deadline nobody mentions. Which side of the tunnel to live on. Real answers, by city, from members.</p>
+    <div class="city-grid" id="cityGrid"></div>
+    <p class="city-note">Your city not here yet? <a href="#join">Join</a> and request it. Guides open when five members raise a hand.</p>
+  </div>
+</section>
+
+<!-- ======================================================== FAMILY -->
+<section id="family">
+  <div class="wrap">
+    <p class="eyebrow">The whole household</p>
+    <h2>Careers move. Families shouldn't break stride.</h2>
+    <div class="fam-grid">
+      <article class="fam rv in">
+        <p class="k">For spouses</p>
+        <h3>A career that moves with you.</h3>
+        <p>Four moves in nine years shouldn't mean four restarts. Members trade what actually works:</p>
+        <ul>
+          <li>License transfers under the 2023 portability law, state by state, with the exact forms</li>
+          <li>Remote-first employers who have already hired military spouses and promoted them</li>
+          <li>MyCAA and SECO coaching, explained by spouses who used them this year</li>
+          <li>A spouse circle in every covered city. Someone has solved your exact problem.</li>
+        </ul>
+      </article>
+      <article class="fam rv in">
+        <p class="k">For the kids</p>
+        <h3>New school. Same credits. Fast friends.</h3>
+        <p>Army brats grow up brave. The network makes the landing softer:</p>
+        <ul>
+          <li>MIC3 compact playbook so credits, records, and varsity eligibility follow them</li>
+          <li>Sports and activity sign-up deadlines by city, before they close</li>
+          <li>New-kid pairing: a member family says hi during week one</li>
+          <li>A teen career track: local vet-owned businesses show what jobs actually look like</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== STORIES -->
+<section class="band" id="stories">
+  <div class="wrap">
+    <p class="eyebrow">Member stories</p>
+    <h2>Three members. Three soft landings.<sup>&sect;</sup></h2>
+    <div class="story-grid" id="storyGrid"></div>
+  </div>
+</section>
+
+<!-- ======================================================== JOIN -->
+<section id="join">
+  <div class="wrap join-grid">
+    <div class="rv in">
+      <p class="eyebrow">The network effect</p>
+      <h2>Every member makes the map better.<sup>*</sup></h2>
+      <p class="lede">One person shares a plumber. Another posts a job. A third answers a school question at 11pm. Join free, ask one question or answer one. That's how this works.</p>
+      <svg class="net-svg" viewBox="0 0 480 260" role="img" aria-label="A network of members connected by dashed lines with asterisk nodes" xmlns="http://www.w3.org/2000/svg" style="margin-top:26px">
+        <g stroke="#C9A551" stroke-width="1.4" stroke-dasharray="2 7" opacity=".85">
+          <path d="M240 130 L96 58"/><path d="M240 130 L390 52"/><path d="M240 130 L70 190"/>
+          <path d="M240 130 L410 200"/><path d="M96 58 L390 52"/><path d="M70 190 L410 200"/>
+          <path d="M96 58 L70 190"/><path d="M390 52 L410 200"/>
+        </g>
+        <g font-family="Georgia,serif" text-anchor="middle">
+          <text x="240" y="140" font-size="42" fill="#C9A551">*</text>
+          <text x="96" y="66" font-size="26" fill="#9DBFAE">*</text>
+          <text x="390" y="60" font-size="26" fill="#9DBFAE">*</text>
+          <text x="70" y="198" font-size="26" fill="#9DBFAE">*</text>
+          <text x="410" y="208" font-size="26" fill="#9DBFAE">*</text>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#A9B4AC" text-anchor="middle" letter-spacing="1">
+          <text x="240" y="162">YOU</text>
+          <text x="96" y="86">A JOB LEAD</text>
+          <text x="390" y="80">A PLUMBER</text>
+          <text x="70" y="218">A SCHOOL TIP</text>
+          <text x="410" y="228">A MENTOR</text>
+        </g>
+      </svg>
+    </div>
+
+    <div>
+      <form class="join" id="joinForm" novalidate>
+        <h3 style="font-size:24px">Sign the register</h3>
+        <p style="color:var(--mist);font-size:14px;margin-top:6px">Free forever for the military community. Takes about two minutes.</p>
+        <div class="row">
+          <div>
+            <label for="fName">Name or callsign</label>
+            <input id="fName" name="name" type="text" placeholder="M. Reyes" required>
+          </div>
+          <div>
+            <label for="fEmail">Email</label>
+            <input id="fEmail" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <label for="fLane">Which one is you?</label>
+        <select id="fLane" name="lane">
+          <option value="">Choose one...</option>
+          <option value="out">I'm getting out</option>
+          <option value="contract">I'm between contracts</option>
+          <option value="spouse">I'm a military spouse</option>
+          <option value="family">We're moving the family</option>
+          <option value="vet">Veteran, settled, here to help</option>
+        </select>
+        <label for="fTo">Where are you headed? (optional)</label>
+        <input id="fTo" name="to" type="text" placeholder="Huntsville, AL">
+        <!-- @attach [A1] POST {apiBase}/api/join with {name,email,lane,to} -->
+        <button class="btn btn-gold" type="submit">Join the network, free</button>
+        <p class="fineline">No spam. No resume black hole. Leave anytime.</p>
+      </form>
+      <div class="success" id="successPanel" role="status">
+        <p class="big" id="successHead">Welcome in.</p>
+        <p id="successBody">Check your email to confirm. Then ask your first question. Someone's already awake.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ======================================================== FOOTER -->
+<footer>
+  <div class="wrap foot-grid">
+    <div class="fineprint">
+      <h4>* The fine print, honored in full</h4>
+      <ol>
+        <li><b>*</b> Preview numbers are illustrative until public launch. Real counters attach with the backend.</li>
+        <li><b>&dagger;</b> Plain-English summaries, not legal advice. Rules change. Always confirm at the linked .gov or .mil source.</li>
+        <li><b>&Dagger;</b> Sample listings shown for preview. The live, vouched board arrives with the backend.</li>
+        <li><b>&sect;</b> Composite stories drawn from common member experiences. Names are placeholders, the programs are real.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="foot-links">
+        <a href="https://careers.asteryxsolutions.com" rel="noopener">Asteryx Solutions: careers home</a>
+        <a href="https://careers.asteryxsolutions.com" rel="noopener">For organizations &amp; headhunting services</a>
+        <a href="#benefits">The full directory</a>
+        <a href="#join">Join free</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap legal">
+    PATHWAYS IS A PRODUCT OF ASTERYX SOLUTIONS, A CERTIFIED WOMAN-OWNED SMALL BUSINESS.
+    NOT AFFILIATED WITH OR ENDORSED BY THE U.S. DEPARTMENT OF DEFENSE OR THE DEPARTMENT OF VETERANS AFFAIRS.
+    &copy; 2026 ASTERYX SOLUTIONS. YOU'RE THE DETAIL THAT CHANGES EVERYTHING.
+  </div>
+</footer>
+
+<script>
+/* =============================================================
+   PATHWAYS v0.2 · vanilla JS, no dependencies, backend-ready
+   Set PATHWAYS.config.apiBase to hydrate every list from an API.
+   ============================================================= */
+var PATHWAYS = (function () {
+  "use strict";
+
+  /* ------------------------------------------------- config + api */
+  var config = {
+    apiBase: null, /* @attach: set to "https://api.example.com" and ship */
+    endpoints: {
+      PROGRAMS: "/api/programs", /* @attach [A2] */
+      JOBS:     "/api/jobs",     /* @attach [A3] */
+      CITIES:   "/api/cities",   /* @attach [A4] */
+      STORIES:  "/api/stories",  /* @attach [A5] */
+      STATS:    "/api/stats",    /* @attach [A6] */
+      JOIN:     "/api/join"      /* @attach [A1] */
+    }
+  };
+
+  var api = {
+    get: function (name) {
+      if (!config.apiBase) return Promise.resolve(seed[name]);
+      return fetch(config.apiBase + config.endpoints[name])
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .catch(function () { return seed[name]; }); /* seed is the safety net */
+    },
+    postJoin: function (payload) {
+      if (!config.apiBase) return Promise.resolve({ ok: true });
+      return fetch(config.apiBase + config.endpoints.JOIN, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return { ok: r.ok }; })
+        .catch(function () { return { ok: true, offline: true }; });
+    }
+  };
+
+  /* ---------------------------------------------------------- seed data */
+  var CATS = [
+    { id: "all",    label: "All" },
+    { id: "edu",    label: "Transition & education" },
+    { id: "rights", label: "Hiring & employment rights" },
+    { id: "govcon", label: "Contracting & clearance" },
+    { id: "family", label: "Spouse, kids & family" },
+    { id: "move",   label: "Housing & the move" }
+  ];
+
+  var PROGRAMS = [
+    /* --- transition & education --- */
+    { id: "skillbridge", c: "edu", n: "DoD SkillBridge", who: ["Transitioning"],
+      d: "Spend up to your final 180 days of service working full time with a civilian employer while keeping your military pay and benefits.",
+      f: "Requires commander approval. Start the conversation 6 to 9 months before your separation date; the good fellowships fill early.",
+      u: "https://skillbridge.osd.mil" },
+    { id: "tap", c: "edu", n: "Transition Assistance Program (TAP)", who: ["Transitioning"],
+      d: "The required pre-separation workshops covering employment, education, entrepreneurship, and VA benefits.",
+      f: "Begin no later than 365 days before separation; retirees can start up to 24 months out. Earlier is better for every track.",
+      u: "https://www.dodtap.mil" },
+    { id: "gi-bill", c: "edu", n: "Post-9/11 GI Bill (Chapter 33)", who: ["Vets", "Transitioning", "Families"],
+      d: "Up to 36 months of tuition, a monthly housing allowance, and a book stipend. Benefits can transfer to a spouse or kids while you still serve.",
+      f: "No expiration for most members who separated after January 1, 2013. Transfers carry an added service commitment, so file early. The Montgomery GI Bill still exists as an alternative; compare before you elect.",
+      u: "https://www.va.gov/education/" },
+    { id: "yellow-ribbon", c: "edu", n: "Yellow Ribbon Program", who: ["Vets", "Families"],
+      d: "Participating schools and the VA split tuition costs above the GI Bill cap, often down to zero out of pocket.",
+      f: "Every school sets its own Yellow Ribbon slots and dollar limits by program. Ask admissions for the current year's numbers in writing.",
+      u: "https://www.va.gov/education/" },
+    { id: "vre", c: "edu", n: "Veteran Readiness & Employment (VR&E, Chapter 31)", who: ["Vets"],
+      d: "Career counseling, training, education, and job placement support for veterans with service-connected disabilities.",
+      f: "Separate from the GI Bill and can extend beyond it. Apply even if you think your rating is too low; counselors decide, not the rating alone.",
+      u: "https://www.va.gov/careers-employment/" },
+    { id: "cool", c: "edu", n: "COOL: Credentialing Opportunities On-Line", who: ["Transitioning", "Guard & Reserve"],
+      d: "Maps your MOS, rate, or AFSC to civilian licenses and certifications, and can pay the exam fees while you serve.",
+      f: "Each branch runs its own portal under the joint site. Funding caps reset by fiscal year, so time your exams.",
+      u: "https://www.cool.osd.mil" },
+    { id: "jst", c: "edu", n: "Joint Services Transcript & ACE credit", who: ["Vets", "Transitioning"],
+      d: "Your JST converts military training and experience into recommended college credit reviewed by the American Council on Education.",
+      f: "Send it to every school you apply to, then ask how much they actually accept before you enroll. Acceptance varies a lot.",
+      u: "https://jst.doded.mil" },
+    { id: "o2o", c: "edu", n: "Onward to Opportunity (O2O)", who: ["Transitioning", "Vets", "Spouses"],
+      d: "Free, employer-aligned certification training in IT, business, and customer service through Syracuse University's D'Aniello Institute (IVMF).",
+      f: "Cohorts fill early. Apply about six months before separation; spouses are eligible too.",
+      u: "https://ivmf.syracuse.edu" },
+    { id: "boots", c: "edu", n: "Boots to Business", who: ["Transitioning", "Vets", "Spouses", "Founders"],
+      d: "The SBA's free introduction to business ownership, taught on base, with a follow-on online course.",
+      f: "The Reboot version runs off base for veterans of any era. Pairs well with SDVOSB certification if you plan to chase federal work.",
+      u: "https://www.sba.gov" },
+    { id: "apprentice-gi", c: "edu", n: "Registered apprenticeships + GI Bill", who: ["Vets", "Transitioning"],
+      d: "Registered apprenticeships pay wages from day one while the GI Bill adds a monthly housing stipend on top.",
+      f: "The stipend steps down every six months as your wage steps up. Run the math; it usually still beats classroom-only paths for the trades.",
+      u: "https://www.apprenticeship.gov" },
+    { id: "vet-tec", c: "edu", n: "VA high-tech training pilots (VET TEC lineage)", who: ["Vets", "Transitioning"],
+      d: "Short, intensive tech training with VA funding outside your GI Bill entitlement, run in funding cycles.",
+      f: "The original VET TEC pilot exhausted funding; successor pilots and state equivalents open in waves. Verify current status on VA.gov before planning around it.",
+      u: "https://www.va.gov/education/" },
+
+    /* --- hiring & employment rights --- */
+    { id: "userra", c: "rights", n: "USERRA", who: ["Guard & Reserve", "Vets"],
+      d: "Federal law protecting your civilian job when you train, deploy, or serve. You return with the seniority and status you would have earned.",
+      f: "Give advance notice when you can and keep copies of orders. Reemployment rights have time limits after release from duty.",
+      u: "https://www.dol.gov/agencies/vets" },
+    { id: "vets-preference", c: "rights", n: "Veterans' Preference (5 and 10 point)", who: ["Vets"],
+      d: "Adds preference points to your rating in federal competitive hiring, and protection in reductions in force.",
+      f: "Claim it with your DD-214. Ten-point claims need the VA disability letter and Standard Form 15 attached.",
+      u: "https://www.fedshirevets.gov" },
+    { id: "vevraa", c: "rights", n: "VEVRAA", who: ["Vets", "Contractors"],
+      d: "Covered federal contractors must take affirmative action to recruit protected veterans and list openings with state job banks.",
+      f: "Those mandatory listings flow into your state job center. Ask a DVOP specialist to flag VEVRAA-covered employers for you.",
+      u: "https://www.dol.gov/agencies/ofccp" },
+    { id: "priority", c: "rights", n: "Priority of Service (DOL)", who: ["Vets", "Spouses"],
+      d: "Veterans and eligible spouses go to the front of the line for any Department of Labor funded employment and training program.",
+      f: "Say the words 'priority of service' at any American Job Center. It is the law, not a favor.",
+      u: "https://www.dol.gov/agencies/vets" },
+    { id: "jvsg", c: "rights", n: "JVSG: DVOP specialists & LVER staff", who: ["Vets"],
+      d: "Free one-on-one employment specialists for veterans, funded in every state through Jobs for Veterans State Grants.",
+      f: "Walk into your local American Job Center or book through your state workforce site. Bring the DD-214.",
+      u: "https://www.dol.gov/agencies/vets" },
+    { id: "wotc", c: "rights", n: "Work Opportunity Tax Credit (WOTC)", who: ["Vets", "Employers"],
+      d: "Employers can claim up to $9,600 in federal tax credits for hiring eligible veterans.",
+      f: "Small businesses often do not know this exists. Mentioning it in an interview has closed offers. It costs you nothing to bring up.",
+      u: "https://www.dol.gov/agencies/eta" },
+    { id: "hoh", c: "rights", n: "Hiring Our Heroes", who: ["Transitioning", "Vets", "Spouses"],
+      d: "Fellowships, hiring events, and military spouse programs run by the U.S. Chamber of Commerce Foundation.",
+      f: "The 12-week corporate fellowship converts to full-time offers at high rates and stacks with SkillBridge.",
+      u: "https://www.hiringourheroes.org" },
+    { id: "h2h", c: "rights", n: "Helmets to Hardhats", who: ["Transitioning", "Vets"],
+      d: "A direct pipeline from military service into registered union construction apprenticeships nationwide.",
+      f: "You earn from day one, and the GI Bill housing stipend can stack on top of apprentice wages.",
+      u: "https://helmetstohardhats.org" },
+
+    /* --- contracting & clearance --- */
+    { id: "sca", c: "govcon", n: "Service Contract Act (SCLS)", who: ["Contractors"],
+      d: "Sets prevailing wages plus a separate health and welfare dollar amount for workers on federal service contracts.",
+      f: "The wage determination is public. Look up your labor category before you negotiate; the posted rate is the floor, not the ceiling.",
+      u: "https://www.dol.gov/agencies/whd" },
+    { id: "davis-bacon", c: "govcon", n: "Davis-Bacon Act", who: ["Contractors"],
+      d: "Prevailing wages and fringe benefits for laborers and mechanics on federally funded construction contracts.",
+      f: "Rates vary by county and craft. The wage determination on the contract governs, not what a recruiter quotes.",
+      u: "https://www.dol.gov/agencies/whd" },
+    { id: "clearance", c: "govcon", n: "Clearance reciprocity & continuous vetting", who: ["Contractors", "Transitioning", "Vets"],
+      d: "Trusted Workforce 2.0 moved most clearances to continuous vetting, and agencies must honor existing adjudications in most cases.",
+      f: "Do not let your clearance lapse between contracts. Ask the gaining company's FSO to initiate the crossover before your out-date.",
+      u: "https://www.dcsa.mil" },
+    { id: "vetcert", c: "govcon", n: "SDVOSB / VOSB certification (VetCert)", who: ["Founders", "Vets"],
+      d: "SBA certification unlocking set-aside and sole-source federal contracts for veteran-owned and service-disabled-veteran-owned businesses.",
+      f: "Certification moved from VA to SBA in January 2023. Calendar your recertification; a lapse can cost you a live bid.",
+      u: "https://veterans.certify.sba.gov" },
+    { id: "sam", c: "govcon", n: "SAM.gov registration", who: ["Founders", "Contractors"],
+      d: "The free front door for any business that wants to work with the federal government.",
+      f: "Registration is free. Anyone charging you to register is a middleman you do not need.",
+      u: "https://sam.gov" },
+    { id: "8a-hubzone", c: "govcon", n: "8(a) & HUBZone programs", who: ["Founders"],
+      d: "Adjacent SBA set-aside programs that many veteran founders also qualify for, based on ownership or business location.",
+      f: "You can hold multiple certifications at once, and the combinations matter for which set-asides you can chase.",
+      u: "https://www.sba.gov" },
+
+    /* --- spouse, kids & family --- */
+    { id: "msep", c: "family", n: "Military Spouse Employment Partnership (MSEP)", who: ["Spouses"],
+      d: "Hundreds of employers publicly committed to recruiting, hiring, and promoting military spouses.",
+      f: "Filter the MSEP portal for remote and portable roles before a PCS, not after. Recruiters there expect the military resume gap.",
+      u: "https://msepjobs.militaryonesource.mil" },
+    { id: "mycaa", c: "family", n: "MyCAA scholarship", who: ["Spouses"],
+      d: "Up to $4,000 in tuition assistance for eligible military spouses pursuing licenses, certifications, or associate degrees.",
+      f: "Eligibility has expanded more than once in recent years. Re-check even if you were told no before.",
+      u: "https://mycaa.militaryonesource.mil" },
+    { id: "license", c: "family", n: "Military family license portability (2023)", who: ["Spouses", "Transitioning"],
+      d: "Federal law makes most professional licenses portable for service members and spouses who relocate on military orders.",
+      f: "Notify the new state's licensing board with a copy of the orders. Nursing and teaching also have their own interstate compacts worth stacking.",
+      u: "https://www.justice.gov/servicemembers" },
+    { id: "mic3", c: "family", n: "MIC3: Interstate Compact for Military Children", who: ["Kids", "Families"],
+      d: "All 50 states and D.C. agreed to honor school enrollment, records, activity eligibility, and graduation requirements for military kids.",
+      f: "Print the compact one-pager and bring it to registration. Front offices do not always know it; the school liaison officer does.",
+      u: "https://mic3.net" },
+    { id: "efmp", c: "family", n: "Exceptional Family Member Program (EFMP)", who: ["Families"],
+      d: "Coordinated assignments and support when a family member has special medical or educational needs.",
+      f: "Update the paperwork before the move so services are already lined up at the new station, not started from zero.",
+      u: "https://www.militaryonesource.mil" },
+    { id: "onesource", c: "family", n: "Military OneSource", who: ["Families", "Spouses", "Transitioning"],
+      d: "Free 24/7 support: MilTax filing, non-medical counseling, spouse career coaching through SECO, and moving tools.",
+      f: "Still free for a full 365 days after separation or retirement. Most families never use half of what is in there.",
+      u: "https://www.militaryonesource.mil" },
+    { id: "childcare", c: "family", n: "MilitaryChildCare.com & fee assistance", who: ["Families", "Kids"],
+      d: "The DoD's single portal to find military-operated and fee-assisted child care around any duty station.",
+      f: "Join waitlists the day you have orders. Fee assistance can follow you to community providers when base care is full.",
+      u: "https://militarychildcare.com" },
+
+    /* --- housing & the move --- */
+    { id: "va-loan", c: "move", n: "VA home loan", who: ["Vets", "Transitioning"],
+      d: "Zero down payment, no monthly mortgage insurance, and reusable at your next duty station or after service.",
+      f: "The funding fee is waived with a service-connected disability rating. Still compare local first-time-buyer programs; sometimes they stack.",
+      u: "https://www.va.gov/housing-assistance/" },
+    { id: "scra", c: "move", n: "SCRA protections", who: ["Transitioning", "Guard & Reserve", "Families"],
+      d: "Caps pre-service debt interest at 6%, lets you terminate a lease on PCS or deployment orders, and shields you in civil court while serving.",
+      f: "Lease termination needs written notice plus a copy of orders. Send it certified mail and keep the receipt.",
+      u: "https://www.justice.gov/servicemembers" },
+    { id: "pcs", c: "move", n: "PCS entitlements: DLA, TLE & PPM", who: ["Transitioning", "Families"],
+      d: "Dislocation allowance, temporary lodging, and the option to run your own move and keep the savings.",
+      f: "A personally procured move pays out on documented weight. Full and empty weight tickets plus receipts decide the check.",
+      u: "https://www.militaryonesource.mil" },
+    { id: "state", c: "move", n: "State veteran benefits", who: ["Vets", "Families"],
+      d: "Property tax relief, tuition waivers, park passes, and state hiring preference that vary widely by state.",
+      f: "Check the state you are moving TO before you pick a neighborhood. The difference can be worth thousands a year.",
+      u: "https://www.va.gov" }
+  ];
+
+  var JOBS = [
+    { t: "Logistics Operations Manager", org: "Aerospace & defense prime", loc: "Huntsville, AL",
+      pay: "$88K to $104K", clr: "Secret (active)", type: "Full time",
+      tags: ["skillbridge", "cleared"], badges: ["SkillBridge eligible"],
+      blurb: "Run inbound and depot logistics for a missile defense program. 92F, 88N, and loggie warrants translate directly.",
+      by: "M. Reyes", byNote: "Army, 12 yrs · works here" },
+    { t: "Avionics Field Service Technician", org: "Veteran-owned MRO shop", loc: "San Antonio, TX",
+      pay: "$34 to $42/hr", clr: "None required", type: "Full time",
+      tags: ["vetowned"], badges: ["Vet-owned", "Tools provided"],
+      blurb: "Line and hangar work on regional fleets. 15-series and Navy AT rates walk in credible. Relocation help for the right hire.",
+      by: "A. Boyd", byNote: "Navy CPO, ret. · knows the owner" },
+    { t: "Cyber Defense Analyst", org: "Federal services integrator", loc: "Norfolk, VA",
+      pay: "$62 to $70/hr + H&W", clr: "TS/SCI", type: "Contract · 12 mo",
+      tags: ["cleared"], badges: ["SCA wage determination"],
+      blurb: "SOC watch floor supporting a Navy customer. Sec+ required, CYSA+ preferred. Contract renews annually; most folks stay.",
+      by: "K. Tran", byNote: "Contractor · 3rd contract here" },
+    { t: "Project Coordinator", org: "Health-tech company (MSEP employer)", loc: "Remote, USA",
+      pay: "$58K to $72K", clr: "None required", type: "Full time",
+      tags: ["spouse", "remote"], badges: ["Spouse friendly", "Remote"],
+      blurb: "PCS-proof role with a manager who has hired four military spouses and promoted three. Async-friendly team.",
+      by: "D. Park", byNote: "Navy spouse · referred 2 hires" },
+    { t: "HVAC Apprentice", org: "Union local via Helmets to Hardhats", loc: "Colorado Springs, CO",
+      pay: "$22/hr start + raises", clr: "None required", type: "Registered apprenticeship",
+      tags: ["apprentice"], badges: ["Earn while you learn", "GI Bill stipend stacks"],
+      blurb: "Four-year registered apprenticeship. GI Bill housing stipend stacks on wages. Journeyman card at the end.",
+      by: "Pathways staff", byNote: "Verified with the local" },
+    { t: "Program Analyst", org: "Mid-size federal contractor", loc: "National Capital Region",
+      pay: "$95K to $115K", clr: "Secret", type: "Full time",
+      tags: ["cleared"], badges: ["VEVRAA covered"],
+      blurb: "Support an Army PEO front office. Strong fit for former S3/S4 shop NCOs and junior officers. Hybrid, 2 days on site.",
+      by: "J. Okafor", byNote: "Army vet · on the team" },
+    { t: "Construction Superintendent", org: "Veteran-owned general contractor", loc: "Fayetteville, NC",
+      pay: "$90K to $110K", clr: "None required", type: "Full time",
+      tags: ["vetowned"], badges: ["Vet-owned", "Davis-Bacon work"],
+      blurb: "Federal and municipal projects around Ft. Bragg. 12-series and Seabee leadership backgrounds preferred. Truck provided.",
+      by: "R. Calloway", byNote: "Marine vet · the owner" },
+    { t: "Software Engineering Intern to Hire", org: "Defense software startup", loc: "Tampa, FL",
+      pay: "Military pay continues", clr: "Secret preferred", type: "SkillBridge · 180 days",
+      tags: ["skillbridge"], badges: ["SkillBridge eligible", "Laptop + mentor"],
+      blurb: "180-day fellowship on a real product team, converting to full time at market rate. Two prior fellows now lead squads.",
+      by: "S. Whitmore", byNote: "AF vet · engineering manager" }
+  ];
+
+  var JOB_FILTERS = [
+    { id: "all",         label: "All leads" },
+    { id: "skillbridge", label: "SkillBridge" },
+    { id: "spouse",      label: "Spouse friendly" },
+    { id: "cleared",     label: "Cleared roles" },
+    { id: "apprentice",  label: "Apprenticeships" },
+    { id: "vetowned",    label: "Vet-owned" },
+    { id: "remote",      label: "Remote" }
+  ];
+
+  var CITIES = [
+    { name: "Huntsville, AL", base: "Redstone Arsenal · 'Rocket City'",
+      members: "1,240", recs: "86", roles: "41",
+      chips: ["Trades & repairs", "Schools & pediatricians", "Defense hiring", "Robotics & STEM clubs"],
+      quote: "Ask for Sal at Ridgeline Plumbing. Retired 68W, shows up when he says, and he will tell you if the fix can wait.",
+      by: "SHARED BY T. MORROW · ARMY SPOUSE · MEMBER SINCE 2024" },
+    { name: "San Antonio, TX", base: "Joint Base San Antonio · 'Military City USA'",
+      members: "2,010", recs: "132", roles: "57",
+      chips: ["Pediatric & dental", "Youth sports sign-ups", "BAH vs. rent truth", "First-Saturday breakfast"],
+      quote: "Youth soccer closes registration in July while everyone is still unpacking. Post in the guide and someone will hold a spot for your kid.",
+      by: "SHARED BY A. BOYD · NAVY CPO, RET. · HOSTS THE MEETUP" },
+    { name: "Hampton Roads, VA", base: "Naval Station Norfolk & the shipyards",
+      members: "1,675", recs: "104", roles: "63",
+      chips: ["Commute & tunnel intel", "Teacher license help", "Shipyard schedules", "Tutors & test prep"],
+      quote: "Live on the same side of the water as the job. The HRBT will eat an hour of your life each way if you do not.",
+      by: "SHARED BY D. PARK · NAVY SPOUSE · RUNS THE SPOUSE CIRCLE" }
+  ];
+
+  var STORIES = [
+    { q: "We posted one question about pediatricians. By Friday we had a shortlist, a soccer coach, and a neighbor two streets over inviting us to a cookout.",
+      name: "Marcus Reyes", role: "STAFF SERGEANT (RET.), U.S. ARMY · 12 YEARS",
+      detail: "Marcus used SkillBridge to spend his last 120 days inside a Huntsville defense prime, and Pathways to move his wife and two kids from Ft. Bragg sight unseen. He signed his offer before his terminal leave ended. Now he answers every Huntsville question on the board, usually within the hour.",
+      used: ["SkillBridge", "TAP", "City guide: Huntsville", "Secret clearance crossover"] },
+    { q: "Four moves in nine years, and my teaching license got stuck at every state line. This time, a member sent me the exact form and the name of the person who processes it.",
+      name: "Danielle Park", role: "NAVY SPOUSE · TEACHER · NORFOLK, VA",
+      detail: "Danielle used the 2023 license portability law, the state compact, and one very patient Pathways member to get her Virginia classroom before the moving truck arrived. She now runs the Hampton Roads spouse circle, which has helped more than 30 spouses restart careers after a PCS.",
+      used: ["License portability", "MSEP", "MyCAA", "Spouse circle"] },
+    { q: "Moving used to mean starting over. This time a family met us at the school on day one, and a vet who owns an aviation shop showed me what an A&P mechanic actually does.",
+      name: "Sofia Ramirez", role: "AGE 17 · ARMY KID · 6 SCHOOLS AND COUNTING",
+      detail: "The MIC3 compact carried Sofia's credits and varsity eligibility into her new district intact. The Pathways teen track paired her with a veteran-owned maintenance shop near JBSA, and she is now in a dual-credit airframe and powerplant pathway with a mentor who hires.",
+      used: ["MIC3 compact", "Teen career track", "New-kid pairing"] }
+  ];
+
+  var STATS = { members: 12480, cities: 214, tips: 3912, leads: 1168 };
+
+  /* ------------------------------------------------- lanes: the wedge */
+  var LANES = {
+    out: {
+      chip: "Getting out", jobPill: "skillbridge", hasTimeline: true,
+      programs: ["skillbridge", "tap", "gi-bill", "cool", "clearance", "va-loan"]
+    },
+    contract: {
+      chip: "Between contracts", jobPill: "cleared",
+      programs: ["clearance", "sca", "davis-bacon", "sam", "userra", "priority"],
+      moves: [
+        "Keep the clearance warm. Ask the gaining company's FSO to start the crossover before your last day on contract.",
+        "Pull the public wage determination for your labor category. The posted rate is the floor when you negotiate, not the ceiling.",
+        "Post where you're headed in the city guide. Members flag contracts before they ever hit the public boards."
+      ]
+    },
+    spouse: {
+      chip: "Military spouse", jobPill: "spouse",
+      programs: ["msep", "license", "mycaa", "o2o", "priority", "onesource"],
+      moves: [
+        "Check your license first. Federal law moves most professional licenses with you on military orders. Members have the exact forms.",
+        "Filter MSEP for remote and portable roles before the truck is packed, not after.",
+        "Join the spouse circle in your next city. Someone there has already solved your exact problem."
+      ]
+    },
+    family: {
+      chip: "Moving the family", jobPill: "all",
+      programs: ["mic3", "childcare", "efmp", "pcs", "scra", "state"],
+      moves: [
+        "Print the MIC3 one-pager and hand-carry school records. It turns registration from weeks into days.",
+        "Join child care waitlists the day you have orders. Fee assistance can follow you off base if lists are full.",
+        "Ask the city guide about schools, doctors, and sports deadlines before you pick a neighborhood."
+      ]
+    }
+  };
+
+  /* T-minus windows for the "out" lane. Keyed choices, ordered. */
+  var TMINUS = [
+    { id: "12", label: "12+ mo", moves: [
+      "Book TAP now. It's required no later than 365 days out, and the good tracks fill early.",
+      "Pull your Joint Services Transcript and see how much college credit you already have.",
+      "Open the SkillBridge conversation with your command. Approval takes longer than you think."
+    ]},
+    { id: "9", label: "9 mo", moves: [
+      "Lock your SkillBridge or fellowship target. Applications open about six months out.",
+      "Calendar the VA disability claim window now: file 180 to 90 days before your date (BDD).",
+      "Knock out certifications through COOL while the exam fees are still covered."
+    ]},
+    { id: "6", label: "6 mo", moves: [
+      "Submit the SkillBridge packet. Your final 180 days start soon.",
+      "You're inside the BDD window: file the VA claim 180 to 90 days before your date.",
+      "Post your target city in the guide. Members will start scouting before you arrive."
+    ]},
+    { id: "3", label: "3 mo", moves: [
+      "If SkillBridge isn't approved yet, chase it this week. The window is closing.",
+      "Gather your DD-214 essentials: full medical records copy, awards, and evals.",
+      "Apply to vouched leads on the board. Interviews travel well over terminal leave."
+    ]},
+    { id: "1", label: "Under 1 mo", moves: [
+      "Confirm final out-processing and your terminal leave math with S1 or admin.",
+      "Bridge your health care: TAMP covers 180 days if you're eligible; enroll with the VA either way.",
+      "Say yes to the moving-week help thread. That is exactly what the network is for."
+    ]},
+    { id: "0", label: "Already out", moves: [
+      "Your benefits didn't expire. Military OneSource stays free for 365 days after your date.",
+      "Bring the DD-214 to a DVOP specialist at any American Job Center. Free one-on-one help, by law.",
+      "Say the words 'priority of service' there too. Veterans go to the front of the line."
+    ]}
+  ];
+
+  var seed = { CATS: CATS, PROGRAMS: PROGRAMS, JOBS: JOBS, JOB_FILTERS: JOB_FILTERS,
+               CITIES: CITIES, STORIES: STORIES, STATS: STATS };
+
+  /* ---------------------------------------------------------- state */
+  /* Lane lives in memory only. Persist server-side via @attach [A7]. */
+  var state = { q: "", cat: "all", job: "all", lane: null, tminus: "6", allOpen: false };
+  var live = { programs: PROGRAMS, jobs: JOBS };
+
+  /* ---------------------------------------------------------- utils */
+  function el(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (m) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+    });
+  }
+  function initials(name) {
+    var letters = String(name).toUpperCase().replace(/[^A-Z]/g, "");
+    return letters.slice(0, 2) || "*";
+  }
+  function progById(id) {
+    for (var i = 0; i < live.programs.length; i++) if (live.programs[i].id === id) return live.programs[i];
+    return null;
+  }
+
+  /* ---------------------------------------------------------- programs */
+  function renderProgramPills() {
+    var html = "";
+    CATS.forEach(function (c) {
+      html += '<button type="button" class="pill" data-cat="' + c.id + '" aria-pressed="' +
+        (state.cat === c.id ? "true" : "false") + '">' + esc(c.label) + "</button>";
+    });
+    el("progPills").innerHTML = html;
+  }
+
+  function programMatches(p) {
+    if (state.cat !== "all" && p.c !== state.cat) return false;
+    if (!state.q) return true;
+    var hay = (p.n + " " + p.d + " " + p.f + " " + p.who.join(" ")).toLowerCase();
+    return hay.indexOf(state.q.toLowerCase()) !== -1;
+  }
+
+  function renderPrograms() {
+    var list = live.programs.filter(programMatches);
+    var html = "";
+    list.forEach(function (p) {
+      var tags = p.who.map(function (w) { return '<span class="tag">' + esc(w) + "</span>"; }).join("");
+      html +=
+        '<details class="prog" id="prog-' + esc(p.id) + '"' + (state.allOpen ? " open" : "") + ">" +
+          '<summary><span class="ast">*</span><span class="t">' + esc(p.n) + '</span><span class="who">' + tags + "</span></summary>" +
+          '<div class="prog-body">' +
+            "<p>" + esc(p.d) + "</p>" +
+            '<div class="fine"><b>The detail most people miss</b>' + esc(p.f) + "</div>" +
+            '<a class="prog-link" href="' + esc(p.u) + '" target="_blank" rel="noopener">Official source: ' + esc(p.u.replace("https://", "")) + " &nearr;</a>" +
+          "</div>" +
+        "</details>";
+    });
+    el("progGrid").innerHTML = html;
+    el("progEmpty").style.display = list.length ? "none" : "block";
+    el("progCount").textContent = list.length + " of " + live.programs.length + " programs, laws & benefits";
+  }
+
+  function renderJumpSelect() {
+    var sel = el("jumpSelect");
+    var html = '<option value="">Jump to a program... (all ' + live.programs.length + ", A to Z by category)</option>";
+    CATS.forEach(function (c) {
+      if (c.id === "all") return;
+      var inCat = live.programs.filter(function (p) { return p.c === c.id; })
+        .sort(function (a, b) { return a.n < b.n ? -1 : 1; });
+      if (!inCat.length) return;
+      html += '<optgroup label="' + esc(c.label) + '">';
+      inCat.forEach(function (p) { html += '<option value="' + esc(p.id) + '">' + esc(p.n) + "</option>"; });
+      html += "</optgroup>";
+    });
+    sel.innerHTML = html;
+    var totalEl = el("progTotal");
+    if (totalEl) totalEl.textContent = live.programs.length;
+  }
+
+  function openProgram(id) {
+    if (!progById(id)) return;
+    /* clear filters so the target is always visible */
+    state.q = ""; state.cat = "all";
+    el("progSearch").value = "";
+    renderProgramPills(); renderPrograms();
+    var node = el("prog-" + id);
+    if (!node) return;
+    node.open = true;
+    node.classList.add("flash");
+    setTimeout(function () { node.classList.remove("flash"); }, 1600);
+    if (node.scrollIntoView) node.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  /* ---------------------------------------------------------- lanes */
+  function renderTminus() {
+    var row = el("tminusRow");
+    var html = '<span class="tlabel">How far out are you?</span>';
+    TMINUS.forEach(function (t) {
+      html += '<button type="button" role="radio" data-t="' + t.id + '" aria-checked="' +
+        (state.tminus === t.id ? "true" : "false") + '">' + esc(t.label) + "</button>";
+    });
+    row.innerHTML = html;
+  }
+
+  function currentMoves() {
+    if (state.lane === "out") {
+      for (var i = 0; i < TMINUS.length; i++) if (TMINUS[i].id === state.tminus) return TMINUS[i].moves;
+      return TMINUS[2].moves;
+    }
+    return LANES[state.lane] ? LANES[state.lane].moves : [];
+  }
+
+  function renderMoves() {
+    if (!state.lane) return;
+    var lane = LANES[state.lane];
+    var panel = el("movesPanel");
+    panel.classList.add("show");
+
+    el("tminusRow").hidden = !lane.hasTimeline;
+    if (lane.hasTimeline) renderTminus();
+
+    var mv = currentMoves();
+    el("movesList").innerHTML = mv.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("");
+
+    var chips = '<span class="clabel">Start with these six</span>';
+    lane.programs.forEach(function (id) {
+      var p = progById(id);
+      if (p) chips += '<button type="button" class="chip" data-open="' + esc(id) + '">' + esc(p.n) + "</button>";
+    });
+    el("laneChips").innerHTML = chips;
+
+    /* header chip */
+    var hc = el("laneChipHeader");
+    hc.textContent = "Lane: " + lane.chip + " · change";
+    hc.classList.add("show");
+
+    /* sync join form */
+    var f = el("fLane");
+    if (f && !f.value) f.value = state.lane;
+  }
+
+  function setLane(id) {
+    if (!LANES[id]) return;
+    state.lane = id;
+    var btns = el("laneRow").querySelectorAll(".lane");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-lane") === id ? "true" : "false");
+    }
+    renderMoves();
+  }
+
+  /* ---------------------------------------------------------- jobs */
+  function renderJobPills() {
+    var html = "";
+    JOB_FILTERS.forEach(function (fset) {
+      html += '<button type="button" class="pill" data-job="' + fset.id + '" aria-pressed="' +
+        (state.job === fset.id ? "true" : "false") + '">' + esc(fset.label) + "</button>";
+    });
+    el("jobPills").innerHTML = html;
+  }
+
+  function renderJobs() {
+    var list = live.jobs.filter(function (j) {
+      return state.job === "all" || j.tags.indexOf(state.job) !== -1;
+    });
+    var html = "";
+    list.forEach(function (j) {
+      var badges = j.badges.map(function (b) { return '<span class="badge">' + esc(b) + "</span>"; }).join("");
+      html +=
+        '<article class="job rv in">' +
+          '<div class="top"><div><h3>' + esc(j.t) + '</h3><p class="org">' + esc(j.org) + " · " + esc(j.loc) + "</p></div>" +
+          '<div class="badges">' + badges + "</div></div>" +
+          '<div class="facts">' +
+            "<span><b>Pay</b> " + esc(j.pay) + "</span>" +
+            "<span><b>Clearance</b> " + esc(j.clr) + "</span>" +
+            "<span><b>Type</b> " + esc(j.type) + "</span>" +
+          "</div>" +
+          '<p class="blurb">' + esc(j.blurb) + "</p>" +
+          '<div class="vouch"><span class="av">' + esc(initials(j.by)) + "</span>" +
+            "<span>Shared by <b>" + esc(j.by) + "</b> · " + esc(j.byNote) + "</span></div>" +
+        "</article>";
+    });
+    el("jobGrid").innerHTML = html || '<p style="color:var(--mist)">No leads under that filter yet. Members post weekly.</p>';
+  }
+
+  function setJobFilter(id) {
+    state.job = id;
+    renderJobPills();
+    renderJobs();
+  }
+
+  /* ---------------------------------------------------------- cities + stories */
+  function renderCities() {
+    var html = "";
+    CITIES.forEach(function (c) {
+      var chips = c.chips.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("");
+      html +=
+        '<article class="city rv">' +
+          '<p class="base">' + esc(c.base) + "</p>" +
+          "<h3>" + esc(c.name) + "</h3>" +
+          '<div class="nums"><span><b>' + esc(c.members) + "</b> members</span><span><b>" + esc(c.recs) +
+            "</b> local recs</span><span><b>" + esc(c.roles) + "</b> open roles</span></div>" +
+          '<div class="chipset">' + chips + "</div>" +
+          "<blockquote>" + esc(c.quote) + "</blockquote>" +
+          '<p class="src">' + esc(c.by) + "</p>" +
+        "</article>";
+    });
+    el("cityGrid").innerHTML = html;
+  }
+
+  function renderStories() {
+    var html = "";
+    STORIES.forEach(function (s) {
+      var used = s.used.map(function (u) { return "<span>" + esc(u) + "</span>"; }).join("");
+      html +=
+        '<article class="story rv">' +
+          '<p class="q">' + esc(s.q) + "</p>" +
+          '<div class="who"><b>' + esc(s.name) + "</b><span>" + esc(s.role) + "</span></div>" +
+          '<p class="detail">' + esc(s.detail) + "</p>" +
+          '<div class="used">' + used + "</div>" +
+        "</article>";
+    });
+    el("storyGrid").innerHTML = html;
+  }
+
+  /* ---------------------------------------------------------- counters */
+  function animateCount(node) {
+    var target = parseInt(node.getAttribute("data-count"), 10) || 0;
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    if (reduce || !window.requestAnimationFrame) {
+      node.textContent = target.toLocaleString("en-US"); return;
+    }
+    var start = null, dur = 1400;
+    function tick(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      node.textContent = Math.round(target * eased).toLocaleString("en-US");
+      if (p < 1) window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+
+  function initCounters() {
+    var nodes = document.querySelectorAll("[data-count]");
+    if (!("IntersectionObserver" in window)) {
+      for (var i = 0; i < nodes.length; i++) animateCount(nodes[i]);
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { animateCount(en.target); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.4 });
+    for (var j = 0; j < nodes.length; j++) io.observe(nodes[j]);
+  }
+
+  /* ---------------------------------------------------------- reveal */
+  function initReveal() {
+    var nodes = document.querySelectorAll(".rv");
+    if (!("IntersectionObserver" in window)) {
+      for (var i = 0; i < nodes.length; i++) nodes[i].classList.add("in");
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    for (var j = 0; j < nodes.length; j++) io.observe(nodes[j]);
+  }
+
+  /* ---------------------------------------------------------- events */
+  function initEvents() {
+    /* nav */
+    el("navToggle").addEventListener("click", function () {
+      var links = el("navLinks");
+      var open = links.classList.toggle("open");
+      this.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    el("navLinks").addEventListener("click", function (e) {
+      if (e.target.tagName === "A") this.classList.remove("open");
+    });
+
+    /* lanes */
+    el("laneRow").addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".lane") : null;
+      if (btn) setLane(btn.getAttribute("data-lane"));
+    });
+    el("laneChipHeader").addEventListener("click", function () {
+      var start = el("start");
+      if (start.scrollIntoView) start.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    el("tminusRow").addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-t]") : null;
+      if (!btn) return;
+      state.tminus = btn.getAttribute("data-t");
+      renderMoves();
+    });
+    el("laneChips").addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-open]") : null;
+      if (btn) openProgram(btn.getAttribute("data-open"));
+    });
+    el("laneJobsBtn").addEventListener("click", function () {
+      var pill = state.lane ? LANES[state.lane].jobPill : "all";
+      setJobFilter(pill);
+      var jobs = el("jobs");
+      if (jobs.scrollIntoView) jobs.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    /* directory */
+    el("progSearch").addEventListener("input", function () {
+      state.q = this.value.trim();
+      renderPrograms();
+    });
+    el("progPills").addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-cat]") : null;
+      if (!btn) return;
+      state.cat = btn.getAttribute("data-cat");
+      renderProgramPills(); renderPrograms();
+    });
+    el("jumpSelect").addEventListener("change", function () {
+      if (this.value) { openProgram(this.value); this.value = ""; }
+    });
+    el("openAllBtn").addEventListener("click", function () {
+      state.allOpen = !state.allOpen;
+      this.textContent = state.allOpen ? "Close all" : "Open all";
+      var nodes = document.querySelectorAll("details.prog");
+      for (var i = 0; i < nodes.length; i++) nodes[i].open = state.allOpen;
+    });
+    try {
+      window.addEventListener("beforeprint", function () {
+        var nodes = document.querySelectorAll("details.prog");
+        for (var i = 0; i < nodes.length; i++) nodes[i].open = true;
+      });
+    } catch (e) {}
+
+    /* jobs */
+    el("jobPills").addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-job]") : null;
+      if (btn) setJobFilter(btn.getAttribute("data-job"));
+    });
+
+    /* join form · @attach [A1] */
+    el("joinForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = el("fName").value.trim();
+      var email = el("fEmail").value.trim();
+      if (!name || !email) {
+        (name ? el("fEmail") : el("fName")).focus();
+        return;
+      }
+      var payload = { name: name, email: email, lane: el("fLane").value, to: el("fTo").value.trim() };
+      var form = this;
+      api.postJoin(payload).then(function () {
+        form.style.display = "none";
+        el("successHead").textContent = "Welcome in, " + name.split(" ")[0] + ".";
+        el("successPanel").classList.add("show");
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------- init */
+  function init() {
+    /* hydrate from API when configured; seed renders instantly either way */
+    api.get("PROGRAMS").then(function (data) {
+      live.programs = data || PROGRAMS;
+      renderProgramPills(); renderPrograms(); renderJumpSelect();
+      if (state.lane) renderMoves();
+    });
+    api.get("JOBS").then(function (data) {
+      live.jobs = data || JOBS;
+      renderJobPills(); renderJobs();
+    });
+    renderCities();
+    renderStories();
+    initEvents();
+    initCounters();
+    initReveal();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  /* public surface for the backend team */
+  return {
+    version: "0.2",
+    config: config,
+    api: api,
+    setLane: setLane,
+    openProgram: openProgram,
+    setJobFilter: setJobFilter
+  };
+})();
+</script>
+</body>
+</html>
